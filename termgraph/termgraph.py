@@ -160,12 +160,15 @@ def find_max(list_):
 
 def find_max_label_length(labels):
     """Return the maximum length for the labels."""
-    length = 0
-    for i in range(len(labels)):
-        if len(labels[i]) > length:
-            length = len(labels[i])
-
-    return length
+    """TODO: Implement this function"""
+    if not labels:
+        return 0
+    
+    max_length = 0
+    for label in labels:
+        max_length = max(max_length, len(label))
+    
+    return max_length
 
 def normalize(data, width):
     """Normalize the data and return it."""
