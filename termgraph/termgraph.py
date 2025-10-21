@@ -258,9 +258,9 @@ def print_row(value, num_blocks, val_min, color):
         sys.stdout.write('\033[0m') # Back to original.
 
 def stacked_graph(labels, data, normal_data, len_categories, args, colors):
+    val_min = find_min(data)
     """Prepare the horizontal stacked graph.
        Each row is printed through the print_row function."""
-    val_min = find_min(data)
 
     for i in range(len(labels)):
         if args['no_labels']:
