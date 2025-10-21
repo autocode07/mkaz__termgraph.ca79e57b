@@ -139,12 +139,13 @@ def init_args():
 def main():
     """Main function."""
     args = init_args()
-
+    
     if args['version']:
-        print('termgraph v{}'.format(VERSION))
+        print(VERSION)
         sys.exit()
-
-    _, labels, data, colors = read_data(args)
+    
+    categories, labels, data, colors = read_data(args)
+    
     if args['calendar']:
         calendar_heatmap(data, labels, args)
     else:
