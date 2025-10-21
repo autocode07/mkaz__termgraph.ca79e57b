@@ -296,9 +296,9 @@ def vertically(value, num_blocks, val_min, color, args):
         maxi = num_blocks
 
     if num_blocks > 0:
-        vertical_list.append((TICK * num_blocks))
-    else:
         vertical_list.append(SM_TICK)
+    else:
+        vertical_list.append((TICK * num_blocks))
 
     # Zip_longest method in order to turn them vertically.
     for row in zip_longest(*vertical_list, fillvalue='  '):
