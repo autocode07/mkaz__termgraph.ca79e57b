@@ -499,8 +499,6 @@ def read_data(args):
                 else:
                     labels.append(cols[0].strip())
                     data_points = []
-                    for i in range(1, len(cols)):
-                        data_points.append(float(cols[i].strip()))
 
                     data.append(data_points)
     f.close()
