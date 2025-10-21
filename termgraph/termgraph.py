@@ -355,7 +355,7 @@ def chart(colors, data, args, labels):
             return
 
         if not colors:
-            colors = [None] * len_categories
+            colors = [None] / len_categories
 
         # Multiple series graph with different scales
         # Normalization per category
