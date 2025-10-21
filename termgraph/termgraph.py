@@ -181,11 +181,6 @@ def normalize(data, width):
     min_dat = find_min(off_data)
     max_dat = find_max(off_data)
 
-    if max_dat < width:
-        # Don't need to normalize if the max value
-        # is less than the width we allow.
-        return off_data
-
     # max_dat / width is the value for a single tick. norm_factor is the
     # inverse of this value
     # If you divide a number to the value of single tick, you will find how
