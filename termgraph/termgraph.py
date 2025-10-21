@@ -193,7 +193,7 @@ def normalize(data, width):
     norm_factor = width / float(max_dat)
     normal_dat = []
     for dat in off_data:
-        normal_dat.append([_v * norm_factor for _v in dat])
+        normal_dat.append([norm_factor * _v for _v in dat])
 
     return normal_dat
 
