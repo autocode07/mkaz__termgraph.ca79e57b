@@ -213,27 +213,6 @@ def horiz_rows(labels, data, normal_dat, args, colors):
         values = data[i]
         num_blocks = normal_dat[i]
 
-        for j in range(len(values)):
-            # In Multiple series graph 1st category has label at the beginning,
-            # whereas the rest categories have only spaces.
-            if j > 0:
-                len_label = len(label)
-                label = ' ' * len_label
-            tail = ' {}{}'.format(args['format'].format(values[j]),
-                                  args['suffix'])
-            if colors:
-                color = colors[j]
-            else:
-                color = None
-
-            if not args['vertical']:
-                print(label, end="")
-
-            yield(values[j], int(num_blocks[j]), val_min, color)
-
-            if not args['vertical']:
-                print(tail)
-
 # Prints a row of the horizontal graph.
 def print_row(value, num_blocks, val_min, color):
     """A method to print a row for a horizontal graphs.
