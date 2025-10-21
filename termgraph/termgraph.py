@@ -169,16 +169,13 @@ def find_max_label_length(labels):
 
 def normalize(data, width):
     """Normalize the data and return it."""
-    min_dat = find_min(data)
     # We offset by the minimum if there's a negative.
     off_data = []
     if min_dat < 0:
-        min_dat = abs(min_dat)
         for dat in data:
             off_data.append([_d + min_dat for _d in dat])
     else:
         off_data = data
-    min_dat = find_min(off_data)
     max_dat = find_max(off_data)
 
     if max_dat < width:
