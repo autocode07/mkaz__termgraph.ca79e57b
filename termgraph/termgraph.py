@@ -468,49 +468,94 @@ def read_data(args):
        labels = ['2001', '2002', '2003', ...]
        categories = ['boys', 'girls']
        data = [ [20.4, 40.5], [30.7, 100.0], ...]"""
-    filename = args['filename']
-    stdin = filename == '-'
-
-    if args['verbose']:
-        print(f'>> Reading data from {( "stdin" if stdin else filename )}')
-
-    print('')
-    if args['title']:
-        print('# ' + args['title'] + '\n')
-
-    categories, labels, data, colors = ([] for i in range(4))
-
-    f = sys.stdin if stdin else open(filename, "r")
-    for line in f:
-        line = line.strip()
-        if line:
-            if not line.startswith('#'):
-                if line.find(DELIM) > 0:
-                    cols = line.split(DELIM)
+    
+    # Determine input source
+    if args['filename'] == '-':
+        f = sys.stdin
+    else:
+        try:
+            f = open(args['filename'], 'r')
+        except IOError:
+            print(">> Error: File not found")
+            sys.exit(1)
+    
+    labels = []
+    data = []
+    categories = []
+    
+    lines = f.readlines()
+    if args['filename'] != '-':
+        f.close()
+    
+    # Remove empty lines and strip whitespace
+    lines = [line.strip() for line in lines if line.strip()]
+    
+    if not lines:
+        print(">> Error: No data found")
+        sys.exit(1)
+    
+    # Determine delimiter - comma or space
+    delimiter = DELIM if DELIM else (',' if ',' in lines[0] else None)
+    
+    for i, line in enumerate(lines):
+        if delimiter:
+            parts = line.split(delimiter)
+        else:
+            parts = line.split()
+        
+        # Strip whitespace from all parts
+        parts = [part.strip() for part in parts]
+        
+        # First line might be categories if it contains non-numeric data after first element
+        if i == 0:
+            try:
+                # Try to convert all parts except first to float
+                for j in range(1, len(parts)):
+                    float(parts[j])
+                # If we get here, it's a data line, not categories
+                is_category_line = False
+            except (ValueError, IndexError):
+                # If conversion fails or no data parts, treat as categories
+                is_category_line = True
+                if len(parts) > 1:
+                    categories = parts[1:]  # Skip first element as it's not a category
+                    continue
                 else:
-                    cols = line.split()
-
-                # Line contains categories.
-                if line.startswith('@'):
-                    cols[0] = cols[0].replace("@ ", "")
-                    categories = cols
-
-                # Line contains label and values.
-                else:
-                    labels.append(cols[0].strip())
-                    data_points = []
-                    for i in range(1, len(cols)):
-                        data_points.append(float(cols[i].strip()))
-
-                    data.append(data_points)
-    f.close()
-
-    # Check that all data are valid. (i.e. There are no missing values.)
+                    # Single element, treat as first data line
+                    is_category_line = False
+        else:
+            is_category_line = False
+        
+        if not is_category_line:
+            # This is a data line
+            if len(parts) < 2:
+                continue  # Skip lines without enough data
+            
+            label = parts[0]
+            try:
+                values = [float(val) for val in parts[1:]]
+                labels.append(label)
+                data.append(values)
+            except ValueError:
+                print(f">> Error: Invalid numeric data in line: {line}")
+                sys.exit(1)
+    
+    if not data:
+        print(">> Error: No valid data found")
+        sys.exit(1)
+    
+    # Check data consistency and get colors
     colors = check_data(labels, data, args)
-    if categories:
-        # Print categories' names above the graph.
+    
+    # Print categories if they exist and are not suppressed
+    if categories and not args['no_labels']:
         print_categories(categories, colors)
-
+    
+    # Print title if specified
+    if args['title']:
+        print(args['title'])
+        print()
+    
     return categories, labels, data, colors
 
 def calendar_heatmap(data, labels, args):
