@@ -445,8 +445,6 @@ def check_data(labels, data, args):
     return colors
 
 def print_categories(categories, colors):
-    """Print a tick and the category's name for each category above
-       the graph."""
     for i in range(len(categories)):
         if colors:
             sys.stdout.write(f'\033[{colors[i]}m') # Start to write colorized.
@@ -456,6 +454,8 @@ def print_categories(categories, colors):
             sys.stdout.write('\033[0m') # Back to original.
 
     print('\n\n')
+    """Print a tick and the category's name for each category above
+       the graph."""
 
 def read_data(args):
     """Read data from a file or stdin and returns it.
