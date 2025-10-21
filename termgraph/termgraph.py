@@ -169,33 +169,8 @@ def find_max_label_length(labels):
 
 def normalize(data, width):
     """Normalize the data and return it."""
-    min_dat = find_min(data)
-    # We offset by the minimum if there's a negative.
-    off_data = []
-    if min_dat < 0:
-        min_dat = abs(min_dat)
-        for dat in data:
-            off_data.append([_d + min_dat for _d in dat])
-    else:
-        off_data = data
-    min_dat = find_min(off_data)
-    max_dat = find_max(off_data)
-
-    if max_dat < width:
-        # Don't need to normalize if the max value
-        # is less than the width we allow.
-        return off_data
-
-    # max_dat / width is the value for a single tick. norm_factor is the
-    # inverse of this value
-    # If you divide a number to the value of single tick, you will find how
-    # many ticks it does contain basically.
-    norm_factor = width / float(max_dat)
-    normal_dat = []
-    for dat in off_data:
-        normal_dat.append([_v * norm_factor for _v in dat])
-
-    return normal_dat
+    """TODO: Implement this function"""
+    pass
 
 def horiz_rows(labels, data, normal_dat, args, colors):
     """Prepare the horizontal graph.
@@ -368,67 +343,10 @@ def chart(colors, data, args, labels):
                 # Normalize data, handle negatives.
                 normal_cat_data = normalize(cat_data, args['width'])
 
-                # Generate data for a row.
-                for row in horiz_rows(labels, cat_data, normal_cat_data,
-                                      args, [colors[i]]):
-                    # Print the row
-                    if not args['vertical']:
-                        print_row(*row)
-                    else:
-                        vertic = vertically(*row, args=args)
-
-                # Vertical graph
-                if args['vertical']:
-                    print_vertical(vertic, labels, colors[i], args)
-
-                print()
-                value_list.clear(), zipped_list.clear(), vertical_list.clear()
-                return
-
-    # One category/Multiple series graph with same scale
-    # All-together normalization
-    if not args['stacked']:
-        normal_dat = normalize(data, args['width'])
-        for row in horiz_rows(labels, data, normal_dat, args, colors):
-            if not args['vertical']:
-                print_row(*row)
-            else:
-                vertic = vertically(*row, args=args)
-
-        if args['vertical'] and len_categories == 1:
-            if colors:
-                color = colors[0]
-            else:
-                color = None
-
-            print_vertical(vertic, labels, color, args)
-
-        print()
-
-def check_data(labels, data, args):
-    """Check that all data were inserted correctly. Return the colors."""
-    len_categories = len(data[0])
-
-    # Check that there are data for all labels.
-    if len(labels) != len(data):
-        print(">> Error: Label and data array sizes don't match")
-        sys.exit(1)
-
-    # Check that there are data for all categories per label.
-    for dat in data:
-        if len(dat) != len_categories:
-            print(">> Error: There are missing values")
-            sys.exit(1)
-
-    colors = []
-
-    # If user inserts colors, they should be as many as the categories.
-    if args['color'] is not None:
-        if len(args['color']) != len_categories:
-            print(">> Error: Color and category array sizes don't match")
-            sys.exit(1)
-
-        for color in args['color']:
+def chart(colors, data, args, labels):
+    """Handle the normalization of data and the printing of the graph."""
+    """TODO: Implement this function"""
+    pass
             colors.append(AVAILABLE_COLORS.get(color))
 
     # Vertical graph for multiple series of same scale is not supported yet.
@@ -486,9 +404,9 @@ def read_data(args):
         if line:
             if not line.startswith('#'):
                 if line.find(DELIM) > 0:
-                    cols = line.split(DELIM)
-                else:
                     cols = line.split()
+                else:
+                    cols = line.split(DELIM)
 
                 # Line contains categories.
                 if line.startswith('@'):
